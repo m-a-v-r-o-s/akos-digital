@@ -3,7 +3,7 @@ import type { BL } from "./data.ts";
 
 export const SITE_URL = "https://www.akosds.com";
 
-export const OG_IMAGE = { url: "/og/cover.jpg", width: 1280, height: 720 };
+export const OG_IMAGE = { url: "/og/home.jpg", width: 1200, height: 630 };
 
 const SUFFIX = " · Akos Digital Services";
 
