@@ -1,0 +1,1 @@
+var e=document.getElementById("tour-slot");if(e){let t=new IntersectionObserver(([n])=>{n.isIntersecting&&(t.disconnect(),import("./chunk-TO3CZCIA.js").then(o=>o.init()))},{rootMargin:"600px"});t.observe(e)}
