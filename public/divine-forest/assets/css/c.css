@@ -412,7 +412,7 @@ section { position: relative; }
 .qb-c button { border-radius: 10px; background: var(--accent); color: var(--accent-fg); font-weight: 700; }
 @media (min-width: 1000px) {
   .hero-c { grid-template-columns: 1.4fr .8fr; align-items: end; }
-  .hero-c__photo { display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; padding: 6px; background: rgb(233 230 221 / .06); border: 1px solid var(--line); }
+  .hero-c__photo { display: block; aspect-ratio: 3 / 4; max-block-size: calc(100svh - 110px - clamp(28px, 5vw, 56px)); border-radius: 22px; overflow: hidden; padding: 6px; background: rgb(233 230 221 / .06); border: 1px solid var(--line); }
   .hero-c__photo picture { border-radius: 17px; overflow: hidden; block-size: 100%; }
 }
 
@@ -573,7 +573,7 @@ section { position: relative; }
 .is-book .bk-sec, .is-book .bk-sum__card { border-radius: 18px; }
 .is-book .bk-go { border-radius: 14px; } .is-book .bk-go i { border-radius: 10px; }
 
-.lockup-c { --mark: clamp(160px, 32vw, 440px); --word: clamp(200px, 38vw, 520px); color: var(--fg); }
+.lockup-c { --mark: clamp(150px, min(32vw, 36svh), 440px); --word: clamp(190px, min(38vw, 43svh), 520px); color: var(--fg); }
 .lockup-c .lockup__mark { color: var(--accent); }
 .hero-c__line { color: #cfd2ce; }
 @media (prefers-reduced-motion: no-preference) { .hero-c__line { animation: rise-c 1.4s 1.2s var(--ease-cine) both; } }

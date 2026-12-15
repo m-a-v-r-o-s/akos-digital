@@ -406,7 +406,7 @@ section { position: relative; }
 @keyframes lamp-on { from { opacity: 0; transform: scale(.2); } }
 .hero__glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 70%), rgb(255 190 110 / .16), transparent 70%); mix-blend-mode: screen; transition: opacity .6s; }
 .hero__copy { position: relative; z-index: 2; inline-size: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; min-block-size: 100svh; padding-block: 120px clamp(24px, 5vw, 56px); display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 22px; text-align: center; }
-.lockup-a { align-self: center; justify-items: center; --mark: clamp(150px, 34vw, 430px); --word: clamp(200px, 40vw, 500px); color: var(--fg); }
+.lockup-a { align-self: center; justify-items: center; --mark: clamp(150px, min(34vw, 38svh), 430px); --word: clamp(200px, min(40vw, 45svh), 500px); color: var(--fg); }
 .lockup-a .lockup__mark { color: var(--accent); filter: drop-shadow(0 0 38px rgb(255 190 110 / .35)); }
 .hero__line { font-size: .95rem; letter-spacing: .03em; color: color-mix(in oklab, var(--fg) 80%, transparent); }
 .qb-a { inline-size: 100%; text-align: start; }
