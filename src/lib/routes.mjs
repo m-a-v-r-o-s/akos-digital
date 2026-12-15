@@ -40,8 +40,8 @@ export const REWRITES = {
   '/ges-private-tours': '/ges-private-tours/index.html',
   '/divine-forest': '/divine-forest/index.html',
 };
-// divine-forest: three directions, each in el (no prefix), en and he, each with home, villa and book.
-for (const d of ['a', 'b', 'c']) for (const l of ['', '/en', '/he']) for (const p of ['', 'villa', 'book'])
+// divine-forest: four directions, each in el (no prefix), en and he, each with home, villa and book.
+for (const d of ['a', 'b', 'c', 'd']) for (const l of ['', '/en', '/he']) for (const p of ['', 'villa', 'book'])
   REWRITES[`/divine-forest/${d}${l}${p && '/' + p}`] = `/divine-forest/${d}${l}/${p || 'index'}.html`;
 
 /** Permanent redirects carried over from next.config.mjs, so indexed and shared URLs keep their history. */

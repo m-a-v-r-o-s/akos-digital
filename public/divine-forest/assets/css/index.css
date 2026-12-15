@@ -362,7 +362,8 @@ body { background: var(--bg); color: var(--fg); font-family: "Manrope", system-u
 .idx__mark svg { inline-size: 100%; block-size: auto; }
 .idx__sub { color: var(--muted); font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; }
 .idx__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(36px, 5vw, 28px); }
-@media (min-width: 1000px) { .idx__list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .idx__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1240px) { .idx__list { grid-template-columns: repeat(4, 1fr); } }
 .ch__link { display: grid; gap: 10px; color: inherit; text-decoration: none; }
 .ch__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; }
 .ch__img img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 1.4s var(--ease-cine, cubic-bezier(.2,.7,.1,1)); }

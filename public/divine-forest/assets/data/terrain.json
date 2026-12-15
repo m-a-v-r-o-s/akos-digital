@@ -1,0 +1,27 @@
+{
+ "bbox": {
+  "w": 22.26,
+  "e": 22.7,
+  "s": 39.88,
+  "n": 40.24
+ },
+ "kmLon": 85.2011,
+ "kmLat": 111.2,
+ "scale": 1,
+ "sizes": {
+  "512": [
+   512,
+   546
+  ],
+  "1024": [
+   1024,
+   1093
+  ]
+ },
+ "villa": {
+  "lat": 40.086,
+  "lon": 22.488,
+  "elev_m": 580
+ },
+ "attribution": "Elevation: Mapzen Terrain Tiles (AWS Open Data), sources incl. SRTM, ETOPO1"
+}
