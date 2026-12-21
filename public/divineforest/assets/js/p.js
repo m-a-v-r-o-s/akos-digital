@@ -5,11 +5,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v) => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp((p - a) / (b - a)), ease = (t) => t * t * (3 - 2 * t);
 const VILLA = { lat: 40.086, lon: 22.488 };
+// The 3D flight (olympus.js) is too heavy for the average phone: off unless the URL asks for it (?3d). Without it the
+// push into the cloud goes straight to the white-out and the villa shot.
+const USE3D = new URLSearchParams(location.search).has('3d');
+const V0 = USE3D ? 0.58 : 0.24; // where the villa shot takes over
 
 const intro = $('.intro');
 if (intro) {
   const stick = $('.intro__stick', intro), pin = $('.p-pin', intro), PH = JSON.parse(intro.dataset.photo), [W, H] = PH.size;
-  let live, view, last = 0, breath = 1, ox = 0.5, oy = 0.5;
+  let live, view, last = 0, ox = 0.5, oy = 0.5;
   const frame = () => { const cs = getComputedStyle(stick); ox = +cs.getPropertyValue('--ox'); oy = +cs.getPropertyValue('--oy'); };
   // The part of the photo on screen at zoom z (photo uv: left, top, width, height), framed as the CSS frames it.
   function rect(z) {
@@ -28,19 +32,19 @@ if (intro) {
     last = p;
     const z = zoom(p), cloud = ease(seg(p, 0.05, 0.15)), in3d = !!view && p > HAND;
     intro.style.setProperty('--k1', ease(seg(p, 0, 0.1)).toFixed(4));
-    intro.style.setProperty('--z', (z * breath).toFixed(4));
+    intro.style.setProperty('--z', z.toFixed(4));
     intro.style.setProperty('--g3', view ? seg(p, 0.14, 0.17).toFixed(3) : 0);
     const shown = in3d ? seg(p, 0.22, 0.27) * (1 - seg(p, 0.38, 0.44)) : 1 - seg(p, 0.03, 0.09);
     intro.style.setProperty('--gone', (1 - shown).toFixed(3));
     pin.classList.toggle('is-gone', shown < 0.02);
     if (!in3d) pin.style.transform = '';
     // No WebGL at all: the white veil stands in for the cloud.
-    const veil = live || view ? seg(p, 0.5, 0.58) : seg(p, 0.06, 0.16);
-    intro.style.setProperty('--veil', (veil * (1 - seg(p, 0.6, 0.7))).toFixed(3));
-    intro.style.setProperty('--vs', (1 + 0.16 * ease(seg(p, 0.6, 0.78))).toFixed(4));
-    intro.classList.toggle('is-villa', p >= 0.58);
+    const veil = USE3D ? (view ? seg(p, 0.5, 0.58) : seg(p, 0.06, 0.16)) : seg(p, live ? 0.15 : 0.06, 0.22);
+    intro.style.setProperty('--veil', (veil * (1 - seg(p, V0 + 0.02, V0 + 0.12))).toFixed(3));
+    intro.style.setProperty('--vs', (1 + 0.16 * ease(seg(p, V0 + 0.02, 0.78))).toFixed(4));
+    intro.classList.toggle('is-villa', p >= V0);
     document.body.classList.toggle('is-paper', p > 0.99);
-    if (live) { live.active(p < 0.17 || !view); live.set(rect(z * breath), cloud, seg(p, 0.03, 0.17) * 1.4); }
+    if (live) { live.active(p < (USE3D && view ? 0.17 : 0.23)); live.set(rect(z), cloud, seg(p, 0.03, 0.17) * 1.4); }
     if (view) { view.active(p > 0.12 && p < 0.6); view.setProgress(seg(p, 0.14, 0.6)); }
   }
   intro.addEventListener('scrub', (e) => update(e.detail));
@@ -76,14 +80,11 @@ if (intro) {
       mask: new URL('../data/photo-mask.webp', import.meta.url).href,
       puff: [0.452, 0.531, 0.036, 0.024], // the small cloud in front of the mountain
       fog: [0.79, 0.71, 0.71],
+      onSlow: () => { live = null; intro.classList.remove('live-on'); update(last); }, // too slow here: the still photo stays
     }).catch(() => null);
     if (!live) return;
     let first = true;
-    live.onFrame((t) => {
-      breath = 1 + 0.012 * (0.5 - 0.5 * Math.cos((t / 24) * Math.PI * 2)); // the camera breathes, very slowly
-      if (last < 0.17) update(last);
-      if (first) { first = false; intro.classList.add('live-on'); }
-    });
+    live.onFrame(() => { if (first) { first = false; intro.classList.add('live-on'); } });
     update(last);
   };
   const start3d = async () => {
@@ -100,5 +101,5 @@ if (intro) {
     intro.classList.add('gl-on');
     update(last);
   };
-  if (!reduce) afterLoad(() => idle(async () => { await startLive(); idle(start3d, 3000); }, 1200));
+  if (!reduce) afterLoad(() => idle(async () => { await startLive(); if (USE3D) idle(start3d, 3000); }, 1200));
 }

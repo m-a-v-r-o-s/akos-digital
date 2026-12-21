@@ -70,7 +70,7 @@ function noiseTex() {
   return out;
 }
 
-export async function createPhoto(host, img, { mask, puff, fog }) {
+export async function createPhoto(host, img, { mask, puff, fog, onSlow }) {
   const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
   if (!gl) return null;
   const bmp = await fetch(mask).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
@@ -97,8 +97,14 @@ export async function createPhoto(host, img, { mask, puff, fog }) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rect = [0, 0, 1, 1], cloud = 0, depth = 0, on = true, raf = 0, t0 = performance.now(), w = 0, h = 0;
   const cbs = [];
+  // Light on purpose: about 30 frames a second (the motion is slow), at most about 1.6 megapixels, and if the device
+  // still can't keep up (under ~15 fps over 40 frames) it stops and the still photo stays.
+  let lastDraw = 0, slowN = 0, slowSum = 0;
   function draw(now) {
     raf = 0;
+    if (now - lastDraw < 30 && lastDraw) { if (on && !reduce && !document.hidden) raf = requestAnimationFrame(draw); return; }
+    if (lastDraw && on && slowN < 40) { slowSum += now - lastDraw; if (++slowN === 40 && slowSum / 40 > 70) { on = false; canvas.remove(); onSlow?.(); return; } }
+    lastDraw = now;
     const t = reduce ? 0 : (now - t0) / 1000;
     gl.uniform4f(U('uRect'), ...rect); gl.uniform1f(U('uT'), t); gl.uniform1f(U('uCloud'), cloud); gl.uniform1f(U('uDepth'), depth);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -108,8 +114,8 @@ export async function createPhoto(host, img, { mask, puff, fog }) {
   const request = () => { if (!raf) raf = requestAnimationFrame(draw); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && on) request(); });
   new ResizeObserver(([e]) => {
-    const dpr = Math.min(devicePixelRatio, 2);
     w = e.contentRect.width; h = e.contentRect.height;
+    const dpr = Math.min(devicePixelRatio, 1.5, Math.sqrt(1.6e6 / Math.max(1, w * h)));
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); gl.viewport(0, 0, canvas.width, canvas.height); request();
   }).observe(host);
   return {
