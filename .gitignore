@@ -14,3 +14,5 @@ dist/
 .astro/
 # page-view counter data when STATS_DIR is unset (local dev)
 data/
+# the preview hero's baked terrain and photo mask ship with the site
+!public/divineforest/assets/data/
