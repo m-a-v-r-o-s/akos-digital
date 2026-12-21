@@ -38,6 +38,8 @@ for (const p of ["/request", "/espa", "/privacy", "/terms", "/sectors/food"]) {
   assert.equal(redirectFor(p), `/el${p}`, `${p} must keep its redirect to /el${p}, or an indexed URL becomes a 404`);
 }
 assert.equal(redirectFor("/"), "/el", "the bare root must redirect to the default locale");
+assert.equal(redirectFor("/divine-forest/d/book"), "/divineforest", "the old Divine Forest mockups point to the preview");
+assert.equal(redirectFor("/divineforest"), null, "the preview itself is not redirected");
 assert.equal(redirectFor("/7mero"), "/7mero.ai", "the old offer URL keeps its history");
 assert.equal(redirectFor("/en/work"), "/en#work", "the old work index lands on the homepage's work list");
 assert.equal(redirectFor("/el/services/"), "/el/services", "one URL per page: no trailing slash");
@@ -63,6 +65,7 @@ assert.ok(!expired("/x-svolis.grx", at("2030-01-01")), "lookalike paths are not 
 assert.ok(!expired("/aspire-transfer", at("2026-12-11T23:59:00+02:00")) && expired("/aspire-transfer/img/hero.jpg", at("2026-12-12T00:00:01+02:00")), "aspire-transfer runs one month");
 assert.ok(!expired("/ges-private-tours", at("2026-12-11T23:59:00+02:00")) && expired("/ges-private-tours/img/logo.png", at("2026-12-12T00:00:01+02:00")), "ges-private-tours runs one month");
 assert.ok(!expired("/divine-forest/a/villa", at("2027-01-14T23:59:00+02:00")) && expired("/divine-forest/assets/css/a.css", at("2027-01-15T00:00:01+02:00")), "divine-forest runs one month");
+assert.ok(!expired("/divineforest/en", at("2027-01-20T23:59:00+02:00")) && expired("/divineforest/assets/js/p.js", at("2027-01-21T00:00:01+02:00")), "the divineforest preview runs one month");
 assert.ok(!expired("/7mero.ai", at("2030-01-01")) && !expired("/el", at("2030-01-01")), "the site itself never expires");
 
 console.log("✓ locale routing OK");

@@ -1,9 +1,9 @@
 // Routing rules for server.mjs, in their own module so scripts/check-locale-routing.ts
 // can test them without starting the server.
 
-export const STATIC_DIRS = ['/7mero.ai', '/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest'];
+export const STATIC_DIRS = ['/7mero.ai', '/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest', '/divineforest'];
 // Client pitches, not public content.
-export const NOINDEX = ['/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest'];
+export const NOINDEX = ['/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest', '/divineforest'];
 export const under = (p, dir) => p === dir || p.startsWith(dir + '/');
 
 // Pitch mockups come down one calendar month after they first went up (7mero.ai is
@@ -19,6 +19,7 @@ export const EXPIRES = {
   '/aspire-transfer': '2026-12-12',
   '/ges-private-tours': '2026-12-12',
   '/divine-forest': '2027-01-15',
+  '/divineforest': '2027-01-21',
 };
 export const expired = (p, now = Date.now()) =>
   Object.entries(EXPIRES).some(([dir, day]) => under(p, dir) && now >= Date.parse(`${day}T00:00:00+02:00`));
@@ -39,6 +40,9 @@ export const REWRITES = {
   '/aspire-transfer': '/aspire-transfer/index.html',
   '/ges-private-tours': '/ges-private-tours/index.html',
   '/divine-forest': '/divine-forest/index.html',
+  // divineforest: the preview for the client, hero and booking only, in el (no prefix) and en.
+  '/divineforest': '/divineforest/index.html',
+  '/divineforest/en': '/divineforest/en/index.html',
 };
 // divine-forest: four directions, each in el (no prefix), en and he, each with home, villa and book.
 for (const d of ['a', 'b', 'c', 'd']) for (const l of ['', '/en', '/he']) for (const p of ['', 'villa', 'book'])
@@ -49,6 +53,8 @@ export function redirectFor(path) {
   if (path === '/') return '/el';
   // The offer moved from /7mero to /7mero.ai.
   if (path === '/7mero' || path.startsWith('/7mero/')) return '/7mero.ai' + path.slice('/7mero'.length);
+  // The four Divine Forest mockups gave way to the one preview at /divineforest.
+  if (under(path, '/divine-forest')) return '/divineforest';
   // The old work index merged into the homepage's work list.
   const work = path.match(/^\/(el|en)\/work\/?$/);
   if (work) return `/${work[1]}#work`;
