@@ -682,8 +682,13 @@ section { position: relative; }
   opacity: calc(1 - var(--k1)); transform: translateY(calc(var(--k1) * -40px)); filter: drop-shadow(0 2px 24px rgb(6 8 10 / .45)); }
 .p-word svg { inline-size: min(80vw, 640px); block-size: auto; }
 .p-pin { position: absolute; z-index: 4; inset-block-start: 0; left: 0; display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--gold); cursor: pointer;
-  translate: -50% -100%; /* the stem's foot sits on the spot */ transform: translate3d(56vw, 61svh, 0); /* js/p.js moves it onto the projected villa spot */
-  opacity: calc(1 - var(--gone)); transition: opacity .3s; will-change: transform; }
+  translate: -50% -100%; /* the stem's foot sits on the spot */
+  /* On the photo: the villas' spot (--u, --v) through the cover framing and the push; in 3D js/p.js sets the transform. */
+  --bx: calc(var(--u) * var(--pw) * var(--s0) - (var(--pw) * var(--s0) - 100cqw) * var(--ox));
+  --by: calc(var(--v) * var(--ph) * var(--s0) - (var(--ph) * var(--s0) - 100cqh) * var(--oy));
+  transform: translate3d(calc(var(--fx) + (var(--bx) - var(--fx)) * var(--z)), calc(var(--fy) + (var(--by) - var(--fy)) * var(--z)), 0);
+  opacity: calc(1 - var(--gone)); will-change: transform; }
+.p-pin.is-gone { visibility: hidden; }
 [dir="rtl"] .p-pin { left: 0; }
 .p-pin.is-out, .is-villa .p-pin { visibility: hidden; }
 .p-pin__mark { position: relative; display: grid; place-items: center; inline-size: 62px; block-size: 62px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgb(10 13 11 / .55);
@@ -696,8 +701,22 @@ section { position: relative; }
 .p-pin:focus-visible { outline: none; }
 .p-pin:focus-visible .p-pin__mark { outline: 2px solid var(--focus); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .p-pin:hover .p-pin__mark { background: rgb(217 168 98 / .22); } }
-.intro__still { background: linear-gradient(#0d1424, #3b2c2a 60%, #141a1c); }
-.is-still .p-word, .is-still .p-pin { display: none !important; }
+/* The opening photograph: its cover framing as numbers (--pw/--ph inline from data/photo.json, --ox/--oy here), so the
+   CSS, the pin, js/photo.js and js/olympus.js frame the same part of it. --z zooms in on the villas' spot (--fu, --fv). */
+.intro { --z: 1; --g3: 0; }
+.intro__stick { container-type: size; --ox: .5; --oy: .38;
+  --s0: max(100cqw / var(--pw), 100cqh / var(--ph)); /* screen px per photo px */
+  --fx: calc(var(--fu) * var(--pw) * var(--s0) - (var(--pw) * var(--s0) - 100cqw) * var(--ox));
+  --fy: calc(var(--fv) * var(--ph) * var(--s0) - (var(--ph) * var(--s0) - 100cqh) * var(--oy)); }
+@media (orientation: portrait) { .intro__stick { --ox: .58; --oy: .5; } }
+.intro__still { background: #4a3f4a; }
+.intro__still img { object-position: calc(var(--ox) * 100%) calc(var(--oy) * 100%); transform: scale(var(--z)); transform-origin: var(--fx) var(--fy); }
+.intro__live { position: absolute; inset: 0; z-index: 0; }
+.intro__live canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.gl-on .intro__still { visibility: visible; transition: none; } /* d.css hides it under the 3D; here the photo comes first */
+.live-on .intro__still { visibility: hidden; transition: visibility 0s .2s; }
+.intro__gl { opacity: var(--g3, 0); transition: none; }
+.is-villa .intro__live { visibility: hidden; }
 
 /* Booking, rising over the villa shot */
 .p-book .bk { padding-block-start: clamp(70px, 9vw, 120px); }
