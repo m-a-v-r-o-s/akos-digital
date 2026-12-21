@@ -759,3 +759,9 @@ section { position: relative; }
 .p-foot { padding: 40px var(--pad) max(40px, env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: .85rem; display: grid; gap: 10px; justify-items: center; text-align: center; }
 .p-foot .fine { max-inline-size: 80ch; margin: 0; }
 .p-foot a { color: var(--fg); }
+
+/* The photo's only motion by default: a very slow drift, on the compositor (translate, separate from the scroll zoom). */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__still img { animation: p-drift 28s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes p-drift { from { translate: -0.6% 0; } to { translate: 0.6% -0.4%; } }
+}

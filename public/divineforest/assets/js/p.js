@@ -8,6 +8,8 @@ const VILLA = { lat: 40.086, lon: 22.488 };
 // The 3D flight (olympus.js) is too heavy for the average phone: off unless the URL asks for it (?3d). Without it the
 // push into the cloud goes straight to the white-out and the villa shot.
 const USE3D = new URLSearchParams(location.search).has('3d');
+// The live photo (photo.js) hung weak GPUs too: off unless asked for (?live). By default the photo drifts in CSS.
+const LIVE = new URLSearchParams(location.search).has('live');
 const V0 = USE3D ? 0.58 : 0.24; // where the villa shot takes over
 
 const intro = $('.intro');
@@ -101,5 +103,5 @@ if (intro) {
     intro.classList.add('gl-on');
     update(last);
   };
-  if (!reduce) afterLoad(() => idle(async () => { await startLive(); if (USE3D) idle(start3d, 3000); }, 1200));
+  if (!reduce) afterLoad(() => idle(async () => { if (LIVE) await startLive(); if (USE3D) idle(start3d, 3000); }, 1200));
 }
