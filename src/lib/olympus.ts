@@ -3,18 +3,13 @@ import type { LongStudy } from "./international.ts";
 
 /**
  * The long-form content for the Olympus Marathon build, in the same shape as
- * the International Rentals page: the platform goes live after the winter race
- * on 13 December 2026, so there is nothing public to open yet and the page
- * carries the build itself. Every claim is taken from the project's README and
- * its decisions doc; the commercial terms stay out.
+ * the International Rentals page. The platform went live in December 2026,
+ * right after the winter race; the page still carries the build itself. Every
+ * claim is taken from the project's README and its decisions doc; the
+ * commercial terms stay out.
  */
 export const olympus: LongStudy = {
   slug: "olympus-marathon",
-
-  noLink: {
-    en: "Nothing to open yet. The platform is built and tested, and goes live right after the winter race on 13 December 2026, so this page shows the build itself: the screens, the rules underneath them and why they are there.",
-    el: "Δεν υπάρχει ακόμη κάτι να ανοίξεις. Η πλατφόρμα είναι χτισμένη και δοκιμασμένη, και βγαίνει ζωντανά αμέσως μετά τον χειμερινό αγώνα στις 13 Δεκεμβρίου 2026. Οπότε αυτή η σελίδα δείχνει το ίδιο το έργο: τις οθόνες, τους κανόνες από κάτω και γιατί υπάρχουν.",
-  } as BL,
 
   facts: [
     {
@@ -54,12 +49,12 @@ export const olympus: LongStudy = {
       } as BLA,
       image: "olympus/01-cover",
       alt: {
-        en: "Olympus Marathon, race entries and results: the new home page on desktop and phone, with the countdown to the winter race",
-        el: "Olympus Marathon, εγγραφές και αποτελέσματα αγώνων: η νέα αρχική σε desktop και κινητό, με την αντίστροφη μέτρηση για τον χειμερινό αγώνα",
+        en: "Olympus Marathon, race entries and results: the new home page on desktop and phone, with the countdown to the next race",
+        el: "Olympus Marathon, εγγραφές και αποτελέσματα αγώνων: η νέα αρχική σε desktop και κινητό, με την αντίστροφη μέτρηση για τον επόμενο αγώνα",
       } as BL,
       caption: {
-        en: "The new home page, with the countdown to the next race and registration one tap away. Shown from the test deploy, before launch.",
-        el: "Η νέα αρχική, με αντίστροφη μέτρηση για τον επόμενο αγώνα και την εγγραφή ένα πάτημα μακριά. Από το δοκιμαστικό περιβάλλον, πριν το λανσάρισμα.",
+        en: "The new home page, with the countdown to the next race and registration one tap away.",
+        el: "Η νέα αρχική, με αντίστροφη μέτρηση για τον επόμενο αγώνα και την εγγραφή ένα πάτημα μακριά.",
       } as BL,
     },
     {
@@ -238,12 +233,12 @@ export const olympus: LongStudy = {
       done: true,
     },
     {
-      when: { en: "13 December 2026", el: "13 Δεκεμβρίου 2026" } as BL,
+      when: { en: "December 2026", el: "Δεκέμβριος 2026" } as BL,
       what: {
-        en: "Live right after the winter race, which runs on the old site to the end.",
-        el: "Ζωντανά αμέσως μετά τον χειμερινό αγώνα, που τρέχει στο παλιό site ως το τέλος.",
+        en: "Live at olympus-marathon.com right after the winter race on 13 December, which ran on the old site to the end. Every old URL redirects to its new page.",
+        el: "Ζωντανά στο olympus-marathon.com αμέσως μετά τον χειμερινό αγώνα της 13ης Δεκεμβρίου, που έτρεξε στο παλιό site ως το τέλος. Κάθε παλιό URL οδηγεί στη νέα του σελίδα.",
       } as BL,
-      done: false,
+      done: true,
     },
     {
       when: { en: "January 2027", el: "Ιανουάριος 2027" } as BL,

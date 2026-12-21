@@ -24,8 +24,8 @@ export type Chapter = {
 export type LongStudy = {
   /** The caseStudies entry this page belongs to carries client, title, summary and status. */
   slug: string;
-  /** Why there is no link to open. */
-  noLink: BL;
+  /** Why there is no link to open; left out once the build is live (the page shows the live link). */
+  noLink?: BL;
   facts: { n: BL; k: BL }[];
   chapters: Chapter[];
   stack: { group: BL; items: string[] }[];

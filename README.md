@@ -19,7 +19,7 @@ Node 24 (pinned in `package.json` so Railway picks a version Astro supports).
 | What | Where |
 | --- | --- |
 | Projects, services, sectors, case studies, education (both languages) | `src/lib/data.ts` |
-| Long-form case studies with no public link (International Rentals, Olympus Marathon) | `src/lib/international.ts`, `src/lib/olympus.ts` |
+| Long-form case studies (International Rentals, no public link; Olympus Marathon, live) | `src/lib/international.ts`, `src/lib/olympus.ts` |
 | Interface copy shared by the layout and homepage | `src/lib/ui.ts` |
 | Quote wizard and ΕΣΠΑ form copy and options | `src/lib/requestForm.ts`, `src/lib/espa.ts` |
 | Privacy policy, terms | `src/lib/privacy.ts`, `src/lib/terms.ts` |

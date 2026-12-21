@@ -15,7 +15,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const cs = caseStudies.find((c) => c.slug === Astro.params.slug)!;
-// Builds with nothing public to open carry the whole story on the page instead.
+// Long-form builds carry the whole story on the page (International: nothing public to open).
 const long: LongStudy | undefined = ({ "international-rentals": international, "olympus-marathon": olympus } as Record<string, LongStudy>)[cs.slug];
 const assets = import.meta.glob<{ default: ImageMetadata }>("../../../assets/studies/**/*.{jpg,png,webp}", { eager: true });
 // Clip paths may carry {lang} for a clip rendered once per language.
@@ -118,10 +118,12 @@ const jsonLd = {
 
     {long ? (
       <>
-        <section class="block split">
-          <h2>{t.noLinkTitle}</h2>
-          <p class="lede" style="font-size:18px;max-width:70ch">{long.noLink[lang]}</p>
-        </section>
+        {long.noLink && (
+          <section class="block split">
+            <h2>{t.noLinkTitle}</h2>
+            <p class="lede" style="font-size:18px;max-width:70ch">{long.noLink[lang]}</p>
+          </section>
+        )}
         <div class="block"><ul class="facts">{long.facts.map((f) => <li><span class="n">{f.n[lang]}</span><span class="k">{f.k[lang]}</span></li>)}</ul></div>
         {long.chapters.map((c) => (
           <section class="chapter">
