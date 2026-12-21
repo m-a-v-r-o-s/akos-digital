@@ -153,20 +153,6 @@ export const projects: Project[] = [
     links: [{ label: L.live, href: "https://www.blessed.cafe/" }, { label: L.caseStudy, href: "/work/blessed-coffee" }],
   },
   {
-    title: "Mastichari Massage",
-    kind: { en: "10-language site, a 7μερο package", el: "Site σε 10 γλώσσες, πακέτο 7μερο" },
-    description: {
-      en: "Website for a certified massage therapist in Mastichari, Kos, delivered as a 7μερο package. 171 pages in 10 languages for a clientele of tourists, one-tap WhatsApp booking, and SEO built in from day one: sitemap, Search Console and structured data.",
-      el: "Ιστοσελίδα για πιστοποιημένο θεραπευτή μασάζ στο Μαστιχάρι της Κω, παραδομένη ως πακέτο 7μερο. 171 σελίδες σε 10 γλώσσες για πελατεία τουριστών, κράτηση με ένα πάτημα στο WhatsApp, και SEO από την πρώτη μέρα: sitemap, Search Console και δομημένα δεδομένα.",
-    },
-    tags: ["Eleventy", "JavaScript", "10 languages", "Schema.org", "7μερο.ai"],
-    shot: "mastichari",
-    sector: "health",
-    caseStudy: "/work/mastichari-massage",
-    logo: "/logos/mastichari.webp",
-    links: [{ label: L.live, href: "https://www.mastichari-massage.gr/" }, { label: L.caseStudy, href: "/work/mastichari-massage" }],
-  },
-  {
     title: "Ellie Tattooer",
     kind: { en: "Tattoo portfolio and shop", el: "Portfolio τατουάζ και κατάστημα" },
     description: {
@@ -193,6 +179,20 @@ export const projects: Project[] = [
     caseStudy: "/work/those-rambling-fools",
     logo: "/logos/trf.webp",
     links: [{ label: L.live, href: "https://www.thoseramblingfools.com/" }, { label: L.caseStudy, href: "/work/those-rambling-fools" }],
+  },
+  {
+    title: "Mastichari Massage",
+    kind: { en: "10-language site, a 7μερο package", el: "Site σε 10 γλώσσες, πακέτο 7μερο" },
+    description: {
+      en: "Website for a certified massage therapist in Mastichari, Kos, delivered as a 7μερο package. 171 pages in 10 languages for a clientele of tourists, one-tap WhatsApp booking, and SEO built in from day one: sitemap, Search Console and structured data.",
+      el: "Ιστοσελίδα για πιστοποιημένο θεραπευτή μασάζ στο Μαστιχάρι της Κω, παραδομένη ως πακέτο 7μερο. 171 σελίδες σε 10 γλώσσες για πελατεία τουριστών, κράτηση με ένα πάτημα στο WhatsApp, και SEO από την πρώτη μέρα: sitemap, Search Console και δομημένα δεδομένα.",
+    },
+    tags: ["Eleventy", "JavaScript", "10 languages", "Schema.org", "7μερο.ai"],
+    shot: "mastichari",
+    sector: "health",
+    caseStudy: "/work/mastichari-massage",
+    logo: "/logos/mastichari.webp",
+    links: [{ label: L.live, href: "https://www.mastichari-massage.gr/" }, { label: L.caseStudy, href: "/work/mastichari-massage" }],
   },
   {
     title: "SKIÁ Athens Concept",
