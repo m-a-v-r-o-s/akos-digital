@@ -33,13 +33,16 @@ assert.equal(swapLocale("/", "el"), "/el");
 assert.equal(swapLocale("/el/terms", "el"), "/el/terms");
 
 // ── every legacy path still redirects ────────────────────────────────────
-const { redirectFor } = await import("../src/lib/routes.mjs");
+const { redirectFor, rewriteFor } = await import("../src/lib/routes.mjs");
 for (const p of ["/request", "/espa", "/privacy", "/terms", "/sectors/food"]) {
   assert.equal(redirectFor(p), `/el${p}`, `${p} must keep its redirect to /el${p}, or an indexed URL becomes a 404`);
 }
 assert.equal(redirectFor("/"), "/el", "the bare root must redirect to the default locale");
 assert.equal(redirectFor("/divine-forest/d/book"), "/divineforest", "the old Divine Forest mockups point to the preview");
 assert.equal(redirectFor("/divineforest"), null, "the preview itself is not redirected");
+assert.equal(rewriteFor("/divineforest"), "/divineforest/index.html", "the preview opens on its Greek home");
+assert.equal(rewriteFor("/divineforest/en/villa/aria"), "/divineforest/en/villa/aria/index.html", "every preview page is a folder index");
+assert.equal(rewriteFor("/divineforest/_astro/x.css"), null, "preview files are served as they are");
 assert.equal(redirectFor("/7mero"), "/7mero.ai", "the old offer URL keeps its history");
 assert.equal(redirectFor("/en/work"), "/en#work", "the old work index lands on the homepage's work list");
 assert.equal(redirectFor("/el/services/"), "/el/services", "one URL per page: no trailing slash");

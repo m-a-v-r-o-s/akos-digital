@@ -3,7 +3,7 @@
 // runs, so redirects, rewrites and headers have to happen here to reach
 // every response.
 import http from 'node:http';
-import { STATIC_DIRS, NOINDEX, REWRITES, under, redirectFor, expired } from './src/lib/routes.mjs';
+import { STATIC_DIRS, NOINDEX, rewriteFor, under, redirectFor, expired } from './src/lib/routes.mjs';
 
 process.env.ASTRO_NODE_AUTOSTART = 'disabled';
 const { handler } = await import('./dist/server/entry.mjs');
@@ -109,7 +109,8 @@ const server = http.createServer((req, res) => {
   const cc = cacheControl(path);
   if (cc) res.setHeader('Cache-Control', cc);
 
-  if (REWRITES[path]) req.url = REWRITES[path] + qs;
+  const file = rewriteFor(path);
+  if (file) req.url = file + qs;
   handler(req, res);
 });
 

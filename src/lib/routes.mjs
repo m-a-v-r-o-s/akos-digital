@@ -40,13 +40,14 @@ export const REWRITES = {
   '/aspire-transfer': '/aspire-transfer/index.html',
   '/ges-private-tours': '/ges-private-tours/index.html',
   '/divine-forest': '/divine-forest/index.html',
-  // divineforest: the preview for the client, hero and booking only, in el (no prefix) and en.
-  '/divineforest': '/divineforest/index.html',
-  '/divineforest/en': '/divineforest/en/index.html',
 };
 // divine-forest: four directions, each in el (no prefix), en and he, each with home, villa and book.
 for (const d of ['a', 'b', 'c', 'd']) for (const l of ['', '/en', '/he']) for (const p of ['', 'villa', 'book'])
   REWRITES[`/divine-forest/${d}${l}${p && '/' + p}`] = `/divine-forest/${d}${l}/${p || 'index'}.html`;
+
+/** The static file behind a page path. divineforest is a static copy of the whole site (every language and page, made by
+ *  scripts/static-copy.mjs in the Divine Forest repo): each page is a folder index. */
+export const rewriteFor = (p) => REWRITES[p] ?? (under(p, '/divineforest') && !/\.\w+$/.test(p) ? `${p}/index.html` : null);
 
 /** Permanent redirects carried over from next.config.mjs, so indexed and shared URLs keep their history. */
 export function redirectFor(path) {
