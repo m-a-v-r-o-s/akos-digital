@@ -14,7 +14,7 @@ interface Props {
   /** Dark header, for pages whose first section is dark (the homepage hero). */
   darkTop?: boolean;
   /** Which main nav entry this page belongs to. */
-  current?: "home" | "services" | "request";
+  current?: "home" | "work" | "services" | "about" | "request";
   /** Page-level structured data, merged next to the site graph. */
   jsonLd?: object[];
   noindex?: boolean;
@@ -87,11 +87,11 @@ const siteGraph = {
 };
 const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 const navItems = [
-  { href: `${home}#work`, label: t.works, key: "" },
+  { href: `/${lang}/work`, label: t.works, key: "work" },
   { href: `${home}#stack`, label: t.tools, key: "" },
   { href: `${home}#sectors`, label: t.sectors, key: "" },
   { href: `/${lang}/services`, label: t.services, key: "services" },
-  { href: `${home}#about`, label: t.about, key: "" },
+  { href: `/${lang}/about`, label: t.about, key: "about" },
   { href: `/${lang}/request`, label: t.contact, key: "request" },
 ];
 const socialIcons = person.socials as { label: string; href: string; icon: "linkedin" | "github" | "behance" | "partnely" | "instagram" | "phone" | "whatsapp" | "email" }[];

@@ -56,11 +56,8 @@ export function redirectFor(path) {
   if (path === '/7mero' || path.startsWith('/7mero/')) return '/7mero.ai' + path.slice('/7mero'.length);
   // The four Divine Forest mockups gave way to the one preview at /divineforest.
   if (under(path, '/divine-forest')) return '/divineforest';
-  // The old work index merged into the homepage's work list.
-  const work = path.match(/^\/(el|en)\/work\/?$/);
-  if (work) return `/${work[1]}#work`;
   // Pre-locale paths go to their Greek equivalent.
-  if (['/request', '/espa', '/privacy', '/terms'].includes(path) || /^\/sectors\/[\w-]+$/.test(path)) return '/el' + path;
+  if (['/work', '/about', '/request', '/espa', '/privacy', '/terms'].includes(path) || /^\/sectors\/[\w-]+$/.test(path)) return '/el' + path;
   // trailingSlash 'never': one URL per page.
   if (path.length > 1 && path.endsWith('/') && !under(path, '/7mero.ai')) return path.slice(0, -1);
   return null;

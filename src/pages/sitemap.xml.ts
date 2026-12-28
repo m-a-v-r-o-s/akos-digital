@@ -9,6 +9,8 @@ const PATHS: { path: string; priority: number; freq: "weekly" | "monthly" | "yea
   { path: "/request", priority: 0.9, freq: "monthly" },
   { path: "/espa", priority: 0.8, freq: "monthly" },
   { path: "/services", priority: 0.9, freq: "monthly" },
+  { path: "/work", priority: 0.9, freq: "monthly" },
+  { path: "/about", priority: 0.7, freq: "monthly" },
   ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, priority: 0.7, freq: "monthly" as const })),
   ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8, freq: "monthly" as const })),
   ...sectors.map((s) => ({ path: `/sectors/${s.slug}`, priority: 0.6, freq: "monthly" as const })),

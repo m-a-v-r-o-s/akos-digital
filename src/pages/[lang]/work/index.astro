@@ -1,0 +1,106 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import Shot from "../../../components/Shot.astro";
+import EndCta from "../../../components/EndCta.astro";
+import { caseStudies, projects } from "../../../lib/data.ts";
+import { LANGS, type Lang } from "../../../lib/i18n.ts";
+import { externalProps, localeHref } from "../../../lib/links.ts";
+import { staticPageMeta, SITE_URL } from "../../../lib/seo.ts";
+import { ui } from "../../../lib/ui.ts";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const L = {
+  en: {
+    back: "Back to home",
+    title: "Work, and the problem behind it",
+    intro:
+      "Every project here answers a real need: a café site search engines couldn't read, a rental fleet run on paper, an artist who wanted to sell without giving a marketplace its cut. Each case study covers the problem, what I built and where it stands today.",
+    live: "Live site",
+    ctaTitle: "Got a problem like one of these?",
+    ctaBody: "Tell me what your business needs to do online and I'll come back within 24 hours with a clear, no-obligation quote.",
+    cta: "Request a quote",
+  },
+  el: {
+    back: "Επιστροφή στην αρχική",
+    title: "Τα έργα και το πρόβλημα πίσω τους",
+    intro:
+      "Κάθε έργο εδώ απαντά σε μια πραγματική ανάγκη: ένα καφέ με site που δεν διάβαζαν οι μηχανές αναζήτησης, έναν στόλο αυτοκινήτων που έτρεχε σε χαρτί, μια καλλιτέχνιδα που ήθελε να πουλά χωρίς να δίνει ποσοστό σε τρίτους. Κάθε μελέτη περιγράφει το πρόβλημα, τι έχτισα και πού βρίσκεται σήμερα.",
+    live: "Live site",
+    ctaTitle: "Έχεις κι εσύ κάτι αντίστοιχο;",
+    ctaBody: "Πες μου τι χρειάζεται να κάνει online η επιχείρησή σου και θα επανέλθω εντός 24 ωρών με ξεκάθαρη προσφορά χωρίς δέσμευση.",
+    cta: "Ζήτησε προσφορά",
+  },
+};
+const t = L[lang];
+const u = ui[lang];
+// Same order as the homepage list, with the case study's own words instead of the card's.
+const studies = projects.flatMap((p) => caseStudies.filter((c) => p.caseStudy === `/work/${c.slug}`).map((c) => ({ ...c, kind: p.kind })));
+const more = projects.filter((p) => !p.caseStudy);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: t.title,
+  inLanguage: lang,
+  numberOfItems: studies.length,
+  itemListElement: studies.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.client,
+    url: `${SITE_URL}/${lang}/work/${c.slug}`,
+  })),
+};
+---
+<Base meta={staticPageMeta("work", lang)} current="work" jsonLd={[jsonLd]}>
+  <div class="wrap page-hero">
+    <a class="back" href={`/${lang}`}>← {t.back}</a>
+    <p class="eyebrow">{u.works}</p>
+    <h1>{t.title}</h1>
+    <p class="lede">{t.intro}</p>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(48px,6vw,80px)">
+    <ul class="boards list-plain">
+      {studies.map((c, i) => (
+        <li class="card">
+          <a class="frame" href={`/${lang}/work/${c.slug}`} tabindex="-1" aria-hidden="true">
+            <Shot src={`work/${c.image}`} alt="" sizes="(min-width: 1100px) 640px, 100vw" eager={i === 0} />
+          </a>
+          <p class="eyebrow">{c.kind[lang]}</p>
+          <h2 class="t">
+            <a href={`/${lang}/work/${c.slug}`} style="text-decoration:none">{c.client}: {c.title[lang]}</a>
+            {c.status && <span class="badge">{c.status[lang]}</span>}
+          </h2>
+          <p class="desc">{c.summary[lang]}</p>
+          <div class="foot">
+            <span>{c.stack.slice(0, 3).join(" · ")}</span>
+            <span class="links">
+              {c.live && <a href={c.live} target="_blank" rel="noopener noreferrer" aria-label={`${t.live}, ${c.client}`}>{t.live} <Icon name="arrow" size={12} /></a>}
+              <a href={`/${lang}/work/${c.slug}`} aria-label={`${u.caseStudy}, ${c.client}`}>{u.caseStudy} <Icon name="arrow" size={12} /></a>
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="wrap">
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h">{u.moreWorkSub}</h2>
+      <ul class="lines list-plain">
+        {more.map((p, i) => (
+          <li>
+            <span class="n">{String(i + 1).padStart(2, "0")}</span>
+            <h3 style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+              {p.links[0] ? <a href={localeHref(p.links[0].href, lang)} {...externalProps(p.links[0].href)} style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">{p.title} <Icon name="arrow" size={14} /></a> : p.title}
+              {p.status && <span class="badge">{p.status[lang]}</span>}
+            </h3>
+            <p>{p.kind[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <EndCta title={t.ctaTitle} body={t.ctaBody} cta={t.cta} href={`/${lang}/request`} />
+</Base>

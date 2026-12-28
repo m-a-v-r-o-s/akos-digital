@@ -71,6 +71,22 @@ export const pageSeo: Record<
       en: "Website and e-shop development, SEO, booking systems and AI automations for businesses in Greece, from a solo studio in Athens.",
     },
   },
+  work: {
+    path: "/work",
+    name: { el: "Έργα", en: "Work" },
+    description: {
+      el: "Ιστοσελίδες, e-shop και πλατφόρμες κρατήσεων που έχω χτίσει για επιχειρήσεις στην Ελλάδα: το πρόβλημα, η λύση και πού βρίσκεται κάθε έργο σήμερα.",
+      en: "Websites, shops and booking platforms I have built for businesses in Greece: the problem, the solution and where each project stands today.",
+    },
+  },
+  about: {
+    path: "/about",
+    name: { el: "Σχετικά με εμένα", en: "About" },
+    description: {
+      el: "Ο Θεόδωρος Μαύρος είναι ο web developer πίσω από την Akos Digital Services, ένα μονομελές στούντιο στην Αθήνα. Πώς δουλεύω, τι περιλαμβάνεται και τι σου ανήκει.",
+      en: "Theodoros Mavros is the web developer behind Akos Digital Services, a solo studio in Athens. How I work, what is included and what you own.",
+    },
+  },
   request: {
     path: "/request",
     name: { el: "Ζητήστε Προσφορά", en: "Request a Quote" },

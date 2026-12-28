@@ -1,0 +1,130 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import EndCta from "../../components/EndCta.astro";
+import { caseStudies, education, person } from "../../lib/data.ts";
+import { LANGS, type Lang } from "../../lib/i18n.ts";
+import { staticPageMeta, SITE_URL } from "../../lib/seo.ts";
+import { ui } from "../../lib/ui.ts";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+// Every claim here is already made elsewhere on the site (services, terms, request): keep them in step.
+const L = {
+  en: {
+    back: "Back to home",
+    title: "The person who answers is the one who builds",
+    intro:
+      "I'm Theodoros Mavros, a web developer in Athens. Akos Digital Services is my studio, and I'm all of it: I design, write the code, launch the site and look after it. I work with businesses across Greece and Cyprus, in Greek and in English.",
+    facts: [
+      { n: String(caseStudies.filter((c) => c.live).length), k: "client sites live today, each with its own case study" },
+      { n: "1", k: "person from the first conversation to launch, and after it" },
+      { n: "24h", k: "at most, until you hear back from me about a quote" },
+    ],
+    howTitle: "How a project goes",
+    how: [
+      { h: "We talk", p: "You describe the problem rather than the solution. I tell you what it actually takes, including when that is less than you expected." },
+      { h: "You get a written quote", p: "It stays valid for 30 days and says what is included. Work starts once you approve it and pay the agreed deposit." },
+      { h: "I design and build", p: "Most business sites take 2 to 4 weeks once I have your text and photos. A shop, a booking flow or a second language usually makes it 4 to 8." },
+      { h: "It goes live, and I stay", p: "I set up the hosting, the domain and Search Console, and I support the site's security and functionality from then on." },
+    ],
+    standTitle: "What I hold to",
+    stand: [
+      "Once it is paid for, the site is yours: the code and the domain, to take anywhere.",
+      "No WordPress and no themes. Each site is built for the business it belongs to.",
+      "Accessibility to WCAG 2.2 AA is the baseline on every site, not an extra.",
+      "Hosting and domain costs are kept separate from the build price, so you know what you pay once and what keeps recurring.",
+    ],
+    detailsTitle: "The studio on paper",
+    details: [["Registered name", "AKOS DS"], ["GEMH No.", "196793203000"], ["Based in", "Athens, Greece"], ["Languages", "Greek, English"]],
+    seeTitle: "Keep looking",
+    ctaTitle: "Tell me about your business",
+    ctaBody: "A few quick questions, and I'll personally get back to you within 24 hours. No cost, no obligation.",
+    cta: "Request a quote",
+  },
+  el: {
+    back: "Επιστροφή στην αρχική",
+    title: "Αυτός που σου απαντά είναι αυτός που το χτίζει",
+    intro:
+      "Είμαι ο Θεόδωρος Μαύρος, web developer στην Αθήνα. Η Akos Digital Services είναι το στούντιό μου, και είμαι όλο το στούντιο: σχεδιάζω, γράφω τον κώδικα, βγάζω το site στον αέρα και το φροντίζω. Συνεργάζομαι με επιχειρήσεις σε όλη την Ελλάδα και την Κύπρο, στα ελληνικά και στα αγγλικά.",
+    facts: [
+      { n: String(caseStudies.filter((c) => c.live).length), k: "sites πελατών σε λειτουργία σήμερα, το καθένα με τη δική του μελέτη" },
+      { n: "1", k: "άνθρωπος από την πρώτη κουβέντα ως την παράδοση, και μετά από αυτήν" },
+      { n: "24ω", k: "το πολύ, μέχρι να έχεις απάντησή μου για προσφορά" },
+    ],
+    howTitle: "Πώς προχωρά ένα έργο",
+    how: [
+      { h: "Μιλάμε", p: "Μου περιγράφεις το πρόβλημα, όχι τη λύση. Σου λέω τι πραγματικά χρειάζεται, ακόμη και όταν είναι λιγότερα από όσα περίμενες." },
+      { h: "Παίρνεις γραπτή προσφορά", p: "Ισχύει για 30 ημέρες και λέει τι περιλαμβάνεται. Η δουλειά ξεκινά μόλις την εγκρίνεις και καταβάλεις τη συμφωνημένη προκαταβολή." },
+      { h: "Σχεδιάζω και χτίζω", p: "Τα περισσότερα εταιρικά sites θέλουν 2 με 4 εβδομάδες μόλις έχω τα κείμενα και τις φωτογραφίες σου. Με κατάστημα, ροή κρατήσεων ή δεύτερη γλώσσα, συνήθως 4 με 8." },
+      { h: "Βγαίνει στον αέρα, και μένω", p: "Στήνω το hosting, το domain και το Search Console, και από εκεί και πέρα υποστηρίζω την ασφάλεια και τη λειτουργία του site." },
+    ],
+    standTitle: "Σε τι επιμένω",
+    stand: [
+      "Μόλις εξοφληθεί, το site είναι δικό σου: ο κώδικας και το domain, να τα πάρεις όπου θέλεις.",
+      "Ούτε WordPress ούτε έτοιμα θέματα. Κάθε site χτίζεται για την επιχείρηση στην οποία ανήκει.",
+      "Η προσβασιμότητα κατά WCAG 2.2 AA είναι η βάση σε κάθε site, όχι έξτρα.",
+      "Το κόστος για hosting και domain μένει χωριστά από την τιμή κατασκευής, ώστε να ξέρεις τι πληρώνεις μία φορά και τι επαναλαμβάνεται.",
+    ],
+    detailsTitle: "Το στούντιο στα χαρτιά",
+    details: [["Επωνυμία", "AKOS DS"], ["Αρ. ΓΕΜΗ", "196793203000"], ["Έδρα", "Αθήνα"], ["Γλώσσες", "Ελληνικά, αγγλικά"]],
+    seeTitle: "Συνέχισε από εδώ",
+    ctaTitle: "Πες μου για την επιχείρησή σου",
+    ctaBody: "Λίγες γρήγορες ερωτήσεις, και θα σου απαντήσω προσωπικά εντός 24 ωρών. Χωρίς κόστος, χωρίς δέσμευση.",
+    cta: "Ζήτησε προσφορά",
+  },
+};
+const t = L[lang];
+const u = ui[lang];
+const meta = staticPageMeta("about", lang);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: meta.title,
+  inLanguage: lang,
+  url: `${SITE_URL}/${lang}/about`,
+  mainEntity: { "@id": `${SITE_URL}/#person` },
+};
+---
+<Base meta={meta} current="about" jsonLd={[jsonLd]}>
+  <div class="wrap page-hero">
+    <a class="back" href={`/${lang}`}>← {t.back}</a>
+    <p class="eyebrow">{u.about} · {person.name[lang]}</p>
+    <h1>{t.title}</h1>
+    <p class="lede">{t.intro}</p>
+  </div>
+  <div class="wrap">
+    <div class="block"><ul class="facts">{t.facts.map((f) => <li><span class="n">{f.n}</span><span class="k">{f.k}</span></li>)}</ul></div>
+    <section class="block">
+      <h2>{t.howTitle}</h2>
+      <ol class="lines list-plain">
+        {t.how.map((s, i) => <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}
+      </ol>
+    </section>
+    <section class="block split">
+      <h2>{t.standTitle}</h2>
+      <ul class="points">{t.stand.map((s) => <li>{s}</li>)}</ul>
+    </section>
+    <section class="block split">
+      <h2>{u.education}</h2>
+      <ul class="points">
+        {education.map((e) => <li><span>{e.degree[lang]}, <a class="prose-link" href={e.institutionUrl} target="_blank" rel="noopener noreferrer">{e.institution[lang]}</a> ({e.period})</span></li>)}
+      </ul>
+    </section>
+    <section class="block split">
+      <h2>{t.detailsTitle}</h2>
+      <dl class="stackgroups">{t.details.map(([k, v]) => <div><dt class="label-sm">{k}</dt><dd style="margin:0">{v}</dd></div>)}</dl>
+    </section>
+    <nav class="block" aria-labelledby="see-h">
+      <h2 id="see-h">{t.seeTitle}</h2>
+      <ul class="linkgrid">
+        <li><a href={`/${lang}/work`}>{u.works} <Icon name="arrow" size={14} /></a></li>
+        <li><a href={`/${lang}/services`}>{u.services} <Icon name="arrow" size={14} /></a></li>
+        <li><a href={`/${lang}/espa`}>{u.espa} <Icon name="arrow" size={14} /></a></li>
+      </ul>
+    </nav>
+  </div>
+  <EndCta title={t.ctaTitle} body={t.ctaBody} cta={t.cta} href={`/${lang}/request`} />
+</Base>

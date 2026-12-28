@@ -55,9 +55,9 @@ const jsonLd = {
   keywords: (long ? long.stack.flatMap((g) => g.items) : cs.stack).join(", "),
 };
 ---
-<Base meta={buildMeta({ lang, path: `/work/${cs.slug}`, name: cs.seoTitle, description: cs.summary })} jsonLd={[jsonLd]}>
+<Base meta={buildMeta({ lang, path: `/work/${cs.slug}`, name: cs.seoTitle, description: cs.summary })} current="work" jsonLd={[jsonLd]}>
   <div class="wrap page-hero">
-    <a class="back" href={`/${lang}#work`}>← {t.back}</a>
+    <a class="back" href={`/${lang}/work`}>← {t.back}</a>
     {cs.logo && <img class="logo-chip" src={cs.logo} alt="" height="64" />}
     <p class="eyebrow" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       {t.eyebrow} · {cs.client} {cs.status && <span class="badge" style="text-transform:none;letter-spacing:.02em">{cs.status[lang]}</span>}
