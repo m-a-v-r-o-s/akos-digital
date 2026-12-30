@@ -1,7 +1,7 @@
 /**
  * First-party page counter. One JSON line per page view in a monthly file:
- * path, referrer host, country (from Cloudflare's header), device class and
- * time. No IP, no cookie, nothing on the visitor's device, so it needs no
+ * path, referrer host, country (from Cloudflare's header), device class, time
+ * and, for ad visits, the campaign tag. No IP, no cookie, nothing on the visitor's device, so it needs no
  * consent banner. Files live on a Railway volume (STATS_DIR) and are dropped
  * after 13 months, which the privacy policy states.
  *
@@ -9,8 +9,9 @@
  */
 import { appendFile, mkdir, readdir, readFile, stat, unlink } from "node:fs/promises";
 import path from "node:path";
+import { campaignTag } from "./campaign.ts";
 
-export type Hit = { t: number; p: string; r: string; c: string; d: "phone" | "tablet" | "desktop" };
+export type Hit = { t: number; p: string; r: string; c: string; d: "phone" | "tablet" | "desktop"; k?: string };
 
 const DIR = process.env.STATS_DIR || path.join(process.cwd(), "data", "stats");
 const MAX_FILE_BYTES = 50 * 1024 * 1024; // a hostile loop fills one month's file, never the disk
@@ -30,7 +31,7 @@ export function clean(
 ): Hit | null {
   if (!ua || BOT_RE.test(ua)) return null;
   if (!body || typeof body !== "object") return null;
-  const { p, r } = body as Record<string, unknown>;
+  const { p, r, k } = body as Record<string, unknown>;
   if (typeof p !== "string" || p.length > 120 || !PATH_RE.test(p)) return null;
   let ref = "";
   if (typeof r === "string" && r.length < 2000) {
@@ -41,7 +42,8 @@ export function clean(
   }
   const c = country && /^[A-Z]{2}$/.test(country) && country !== "XX" ? country : "";
   const d = /iPad|Tablet/i.test(ua) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "phone" : "desktop";
-  return { t: now, p, r: ref, c, d };
+  const tag = campaignTag(k);
+  return { t: now, p, r: ref, c, d, ...(tag && { k: tag }) };
 }
 
 const monthFile = (t: number) => path.join(DIR, `${new Date(t).toISOString().slice(0, 7)}.ndjson`);
@@ -72,6 +74,7 @@ export type Summary = {
   refs: [string, number][];
   countries: [string, number][];
   devices: [string, number][];
+  campaigns: [string, number][];
 };
 
 const top = (m: Map<string, number>, n = 12) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -82,7 +85,7 @@ export function summarise(hits: Hit[], days: number, now = Date.now()): Summary 
   const from = now - days * 86_400_000;
   const byDay = new Map<string, number>();
   for (let i = days - 1; i >= 0; i--) byDay.set(new Date(now - i * 86_400_000).toISOString().slice(0, 10), 0);
-  const pages = new Map<string, number>(), refs = new Map<string, number>(), countries = new Map<string, number>(), devices = new Map<string, number>();
+  const pages = new Map<string, number>(), refs = new Map<string, number>(), countries = new Map<string, number>(), devices = new Map<string, number>(), campaigns = new Map<string, number>();
   let total = 0;
   for (const h of hits) {
     if (h.t < from || h.t > now) continue;
@@ -93,6 +96,7 @@ export function summarise(hits: Hit[], days: number, now = Date.now()): Summary 
     bump(refs, h.r || "(direct)");
     bump(countries, h.c || "(unknown)");
     bump(devices, h.d);
+    if (h.k) bump(campaigns, `${h.k} · ${h.p}`);
   }
   return {
     total,
@@ -101,6 +105,7 @@ export function summarise(hits: Hit[], days: number, now = Date.now()): Summary 
     refs: top(refs),
     countries: top(countries),
     devices: top(devices, 3),
+    campaigns: top(campaigns),
   };
 }
 

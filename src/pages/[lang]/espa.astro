@@ -96,6 +96,7 @@ const groups: { name: string; label: string; options: Choice[] }[] = [
 
   <script>
     import { HONEYPOT_FIELD } from "../../lib/leadGuard.ts";
+    import { currentCampaign } from "../../lib/campaign.ts";
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const form = document.querySelector<HTMLFormElement>("[data-espa]");
     if (form) {
@@ -117,7 +118,7 @@ const groups: { name: string; label: string; options: Choice[] }[] = [
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               name: v("name"), email: v("email"), phone: v("phone"), consent: true,
-              lang: form.dataset.lang, source: "espa-assessment", needs: ["espa_website"],
+              lang: form.dataset.lang, source: "espa-assessment", campaign: currentCampaign(), needs: ["espa_website"],
               businessName: v("businessName"), details: v("goal"), contactMethod: "email",
               [HONEYPOT_FIELD]: v(HONEYPOT_FIELD),
               extra: {

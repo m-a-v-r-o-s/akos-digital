@@ -44,7 +44,7 @@ Everything is static except:
 
 ## Page counter (/stats)
 
-Each page view is one JSON line in `STATS_DIR/YYYY-MM.ndjson`: path, referrer domain, country (Cloudflare's
+Each page view is one JSON line in `STATS_DIR/YYYY-MM.ndjson`: path, referrer domain, ad tag (`utm_campaign`), country (Cloudflare's
 `cf-ipcountry`), phone/tablet/desktop, time. No IP, no cookie, nothing on the visitor's device, so no consent
 banner. Files older than 13 months are deleted, as the privacy policy says.
 

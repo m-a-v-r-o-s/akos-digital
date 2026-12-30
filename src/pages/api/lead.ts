@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { sendMail } from "../../lib/email.ts";
 import { HONEYPOT_FIELD, clientIp, rateLimited } from "../../lib/leadGuard.ts";
+import { campaignTag } from "../../lib/campaign.ts";
 
 // Runs on the server: every other page is prerendered.
 export const prerender = false;
@@ -104,6 +105,7 @@ function format(lead: Record<string, string | string[]>, extra: Record<string, s
     "",
     "------",
     `Source:     ${lead.source}`,
+    ...(lead.campaign ? [`Ad:         ${lead.campaign}`] : []),
     `Language:   ${lead.lang}`,
     `IP:         ${lead.ip}`,
     `User agent: ${lead.user_agent}`,
@@ -187,6 +189,7 @@ export const POST: APIRoute = async ({ request: req }) => {
     contact_method: str(body.contactMethod, 60),
     lang: str(body.lang, 5) || "el",
     source,
+    campaign: campaignTag(body.campaign),
     ip,
     user_agent: str(req.headers.get("user-agent"), 400),
   };

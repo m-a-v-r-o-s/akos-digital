@@ -6,6 +6,7 @@
  */
 import { springTo, rubberband, project, velocityTracker, prefersReducedMotion } from "../lib/spring.js";
 import { accents, DEFAULT_ACCENT, SECOND_ACCENT } from "../lib/accents.ts";
+import { currentCampaign } from "../lib/campaign.ts";
 
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reduced = prefersReducedMotion();
@@ -275,7 +276,19 @@ if (loops.length && !reduced) {
 }
 
 /* ── First-party page counter: no cookie, nothing stored on the device ── */
+const campaign = currentCampaign();
+if (campaign) {
+  // Hand the ad tag on through the site's own links, so the quote form still has it.
+  // A link to this same page keeps the whole query, or "#section" would reload.
+  for (const a of $$<HTMLAnchorElement>('a[href^="/"]')) {
+    if (a.origin !== location.origin) continue;
+    if (a.pathname === location.pathname) { a.search = location.search; continue; }
+    const q = new URLSearchParams(a.search);
+    q.set("utm_campaign", campaign);
+    a.search = q.toString();
+  }
+}
 if (!navigator.webdriver) {
-  const body = JSON.stringify({ p: location.pathname, r: document.referrer });
+  const body = JSON.stringify({ p: location.pathname, r: document.referrer, ...(campaign && { k: campaign }) });
   try { navigator.sendBeacon("/api/hit", body); } catch { /* ignore */ }
 }

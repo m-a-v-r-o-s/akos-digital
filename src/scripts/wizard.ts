@@ -4,6 +4,7 @@
  * and the 7μερο nudge stops the wizard once when the budget is under €1,000.
  */
 import { HONEYPOT_FIELD } from "../lib/leadGuard.ts";
+import { currentCampaign } from "../lib/campaign.ts";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const form = document.querySelector<HTMLFormElement>("[data-wizard]");
@@ -110,6 +111,7 @@ if (form) {
           contactMethod: checked("contactMethod")[0] ?? "email",
           consent: checked("consent").length > 0,
           lang: form.dataset.lang,
+          campaign: currentCampaign(),
           // Only when the 7μερο card was shown and waved off, so the email says
           // "this one saw the cheap route and still wanted a quote".
           ...(nudgeState === "dismissed" && { extra: { sevenmero_offer: "declined" } }),

@@ -70,7 +70,7 @@ const msg =
           <p class="muted" style="display:flex;justify-content:space-between;font-size:14px"><span>{s.days[0]?.day}</span><span>{s.days.at(-1)?.day}</span></p>
         </section>
         <div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">
-          {[["Pages", s.pages], ["Referrers", s.refs], ["Countries", s.countries], ["Devices", s.devices]].map(([title, rows]) => (
+          {[["Pages", s.pages], ["Referrers", s.refs], ["Countries", s.countries], ["Devices", s.devices], ["Ad campaigns, by page", s.campaigns]].map(([title, rows]) => (
             <section style="display:grid;gap:10px;align-content:start">
               <h2 class="h-md" style="font-size:22px">{title as string}</h2>
               <table style="width:100%;border-collapse:collapse;font-size:15px">

@@ -22,11 +22,14 @@ for (const p of ["/wp-admin", "/el/../etc/passwd", "/el?x=1", "https://evil.exam
 assert.equal(clean({ p: "/7mero.ai" }, UA_DESK, "GR")!.p, "/7mero.ai");
 // Nothing that identifies a person is ever kept.
 assert.deepEqual(Object.keys(h).sort(), ["c", "d", "p", "r", "t"], "a hit holds no IP, no UA, no id");
+// The ad tag is kept only when it looks like one.
+assert.equal(clean({ p: "/el", k: "olympus-2027-01" }, UA_PHONE, "GR")!.k, "olympus-2027-01");
+for (const k of ["a@b.gr", "<b>", "a\nIP: 1", "a".repeat(41), 5]) assert.ok(!("k" in clean({ p: "/el", k }, UA_PHONE, "GR")!), `${k} is not an ad tag`);
 
 // ── the summary ──
 const day = 86_400_000, now = 100 * day + day / 2; // noon, so "a second ago" is still today
 const hits: Hit[] = [
-  { t: now - 1000, p: "/el", r: "", c: "GR", d: "phone" },
+  { t: now - 1000, p: "/el", r: "", c: "GR", d: "phone", k: "olympus-2027-01" },
   { t: now - 2000, p: "/el", r: "google.com", c: "GR", d: "desktop" },
   { t: now - 3 * day, p: "/en", r: "", c: "DE", d: "phone" },
   { t: now - 40 * day, p: "/en", r: "", c: "DE", d: "phone" }, // outside a 30-day window
@@ -37,6 +40,8 @@ assert.equal(s.days.length, 30);
 assert.equal(s.days.at(-1)!.n, 2, "today's views land on the last day");
 assert.deepEqual(s.pages[0], ["/el", 2]);
 assert.deepEqual(s.refs.find(([k]) => k === "(direct)"), ["(direct)", 2]);
+
+assert.deepEqual(s.campaigns, [["olympus-2027-01 · /el", 1]]);
 
 // ── per-IP limit ──
 for (let i = 0; i < 120; i++) assert.equal(tooMany("9.9.9.9", 5000), false);

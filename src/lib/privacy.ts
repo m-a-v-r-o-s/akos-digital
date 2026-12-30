@@ -11,7 +11,7 @@ export type { TermsSection, TermsContent };
 export const privacy: Record<Lang, TermsContent> = {
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: 27 October 2026",
+    updated: "Last updated: 30 December 2026",
     back: "Back to home",
     footer:
       "Akos Digital Services · Epidamnou 21, 11254, Athens, Greece · info@akosds.com",
@@ -34,7 +34,8 @@ export const privacy: Record<Lang, TermsContent> = {
         heading: "Why I use it",
         body: [
           "Form submissions are used only to respond to your enquiry, prepare a quote, and, if we proceed, deliver the project. This is necessary to take the steps you request before entering into a contract.",
-          "A simple page counter of my own records which page was opened, the site you came from (its domain only), your country as reported by the network, whether the device is a phone or a computer, and the time. It stores no IP address, sets no cookie and nothing on your device, so it cannot tell visits apart or follow you anywhere. I use these totals, on the basis of my legitimate interest, to see which pages are useful. No profile is built from them and they are never used for advertising. The counts are kept for 13 months.",
+          "A simple page counter of my own records which page was opened, the site you came from (its domain only), your country as reported by the network, whether the device is a phone or a computer, and the time. It stores no IP address, sets no cookie and nothing on your device, so it cannot tell visits apart or follow you anywhere. I use these totals, on the basis of my legitimate interest, to see which pages are useful. No profile is built from them and they are never used to target advertising. The counts are kept for 13 months.",
+          "If you arrive from one of my ads, the link carries the ad's name (for example \"olympus-2027-01\"). It is the same for everyone who taps that ad. It stays in the page address while you browse, is recorded by the page counter, and is included in the email if you send me a form, so I can tell which ad brought enquiries. It is not stored on your device.",
         ],
       },
       {
@@ -93,7 +94,7 @@ export const privacy: Record<Lang, TermsContent> = {
   },
   el: {
     title: "Πολιτική Απορρήτου",
-    updated: "Τελευταία ενημέρωση: 27 Οκτωβρίου 2026",
+    updated: "Τελευταία ενημέρωση: 30 Δεκεμβρίου 2026",
     back: "Επιστροφή στην αρχική",
     footer:
       "Akos Digital Services · Επιδάμνου 21, 11254, Αθήνα, Ελλάδα · info@akosds.com",
@@ -116,7 +117,8 @@ export const privacy: Record<Lang, TermsContent> = {
         heading: "Γιατί τα χρησιμοποιώ",
         body: [
           "Οι υποβολές φορμών χρησιμοποιούνται μόνο για να απαντήσω στο αίτημά σας, να ετοιμάσω προσφορά και, εφόσον προχωρήσουμε, να παραδώσω το έργο. Αυτό είναι απαραίτητο για τα βήματα που ζητάτε πριν τη σύναψη σύμβασης.",
-          "Ένας απλός δικός μου μετρητής σελίδων καταγράφει ποια σελίδα άνοιξε, τον ιστότοπο από τον οποίο ήρθατε (μόνο το domain του), τη χώρα σας όπως τη δηλώνει το δίκτυο, αν η συσκευή είναι κινητό ή υπολογιστής, και την ώρα. Δεν αποθηκεύει διεύθυνση IP, δεν ορίζει cookie ούτε τίποτα στη συσκευή σας, οπότε δεν μπορεί να ξεχωρίσει επισκέψεις ούτε να σας ακολουθήσει πουθενά. Χρησιμοποιώ αυτά τα σύνολα, με βάση το έννομο συμφέρον μου, για να βλέπω ποιες σελίδες είναι χρήσιμες. Δεν δημιουργείται προφίλ και δεν χρησιμοποιούνται ποτέ για διαφήμιση. Οι μετρήσεις διατηρούνται για 13 μήνες.",
+          "Ένας απλός δικός μου μετρητής σελίδων καταγράφει ποια σελίδα άνοιξε, τον ιστότοπο από τον οποίο ήρθατε (μόνο το domain του), τη χώρα σας όπως τη δηλώνει το δίκτυο, αν η συσκευή είναι κινητό ή υπολογιστής, και την ώρα. Δεν αποθηκεύει διεύθυνση IP, δεν ορίζει cookie ούτε τίποτα στη συσκευή σας, οπότε δεν μπορεί να ξεχωρίσει επισκέψεις ούτε να σας ακολουθήσει πουθενά. Χρησιμοποιώ αυτά τα σύνολα, με βάση το έννομο συμφέρον μου, για να βλέπω ποιες σελίδες είναι χρήσιμες. Δεν δημιουργείται προφίλ και δεν χρησιμοποιούνται ποτέ για στόχευση διαφημίσεων. Οι μετρήσεις διατηρούνται για 13 μήνες.",
+          "Αν έρθετε από διαφήμισή μου, ο σύνδεσμος περιέχει το όνομα της διαφήμισης (για παράδειγμα «olympus-2027-01»). Είναι ίδιο για όλους όσοι πατούν την ίδια διαφήμιση. Μένει στη διεύθυνση της σελίδας όσο περιηγείστε, καταγράφεται από τον μετρητή σελίδων και περιλαμβάνεται στο email αν μου στείλετε φόρμα, ώστε να ξέρω ποια διαφήμιση έφερε αιτήματα. Δεν αποθηκεύεται στη συσκευή σας.",
         ],
       },
       {
