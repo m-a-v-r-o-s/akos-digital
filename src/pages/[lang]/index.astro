@@ -6,7 +6,7 @@ import Icon from "../../components/Icon.astro";
 import { person, education, projects, services, sectors } from "../../lib/data.ts";
 import { LANGS, type Lang } from "../../lib/i18n.ts";
 import { staticPageMeta } from "../../lib/seo.ts";
-import { localeHref, isInternalHref, SEVENMERO_URL } from "../../lib/links.ts";
+import { localeHref, isInternalHref } from "../../lib/links.ts";
 import { ui } from "../../lib/ui.ts";
 import { tools } from "../../lib/stack.ts";
 
@@ -77,13 +77,6 @@ const euStars = Array.from({ length: 12 }, (_, i) => {
       <a class="cta cta-main" href={`/${lang}/request`}>
         <span>{t.quote}<span class="sub" style="color:inherit;opacity:.75">{t.quoteSub}</span></span>
         <Icon name="arrow" size={32} />
-      </a>
-      <a class="cta cta-ticket" href={SEVENMERO_URL} target="_blank" rel="noopener">
-        <span class="stub"><b>{t.sevenmeroPrice}</b><small>{t.sevenmeroVat}</small></span>
-        <span class="body">
-          <span>{t.sevenmero}<span class="sub">{t.sevenmeroSub}</span></span>
-          <Icon name="arrow" size={22} />
-        </span>
       </a>
       <a class="cta cta-stamp" href={`/${lang}/espa`}>
         <span>{t.espa}<span class="sub">{t.espaSub}</span></span>

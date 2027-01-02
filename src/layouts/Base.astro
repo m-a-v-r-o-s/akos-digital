@@ -7,7 +7,6 @@ import { person, services } from "../lib/data.ts";
 import { swapLocale, type Lang } from "../lib/i18n.ts";
 import { SITE_URL, OG_IMAGE, type PageMeta } from "../lib/seo.ts";
 import { ui } from "../lib/ui.ts";
-import { SEVENMERO_URL } from "../lib/links.ts";
 
 interface Props {
   meta: PageMeta;
@@ -226,7 +225,6 @@ const socialIcons = person.socials as { label: string; href: string; icon: "link
         <p>®<a href="https://www.akosds.com">Akos DS</a> {t.gemh} 196793203000</p>
         <nav aria-label={`${t.privacy}, ${t.terms}`}>
           <a href={`/${lang}/services`}>{t.services}</a>
-          <a href={SEVENMERO_URL}>7μερο.ai</a>
           <a href={`/${lang}/espa`}>ΕΣΠΑ</a>
           <a href={`/${lang}/privacy`}>{t.privacy}</a>
           <a href={`/${lang}/terms`}>{t.terms}</a>

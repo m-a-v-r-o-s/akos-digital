@@ -182,12 +182,12 @@ export const projects: Project[] = [
   },
   {
     title: "Mastichari Massage",
-    kind: { en: "10-language site, a 7μερο package", el: "Site σε 10 γλώσσες, πακέτο 7μερο" },
+    kind: { en: "10-language site", el: "Site σε 10 γλώσσες" },
     description: {
-      en: "Website for a certified massage therapist in Mastichari, Kos, delivered as a 7μερο package. 171 pages in 10 languages for a clientele of tourists, one-tap WhatsApp booking, and SEO built in from day one: sitemap, Search Console and structured data.",
-      el: "Ιστοσελίδα για πιστοποιημένο θεραπευτή μασάζ στο Μαστιχάρι της Κω, παραδομένη ως πακέτο 7μερο. 171 σελίδες σε 10 γλώσσες για πελατεία τουριστών, κράτηση με ένα πάτημα στο WhatsApp, και SEO από την πρώτη μέρα: sitemap, Search Console και δομημένα δεδομένα.",
+      en: "Website for a certified massage therapist in Mastichari, Kos. 171 pages in 10 languages for a clientele of tourists, one-tap WhatsApp booking, and SEO built in from day one: sitemap, Search Console and structured data.",
+      el: "Ιστοσελίδα για πιστοποιημένο θεραπευτή μασάζ στο Μαστιχάρι της Κω. 171 σελίδες σε 10 γλώσσες για πελατεία τουριστών, κράτηση με ένα πάτημα στο WhatsApp, και SEO από την πρώτη μέρα: sitemap, Search Console και δομημένα δεδομένα.",
     },
-    tags: ["Eleventy", "JavaScript", "10 languages", "Schema.org", "7μερο.ai"],
+    tags: ["Eleventy", "JavaScript", "10 languages", "Schema.org"],
     shot: "mastichari",
     sector: "health",
     caseStudy: "/work/mastichari-massage",
@@ -1475,8 +1475,8 @@ export const caseStudies: CaseStudy[] = [
     service: "websites",
     live: "https://www.mastichari-massage.gr/",
     summary: {
-      en: "Konstantinos Fessaras has been a certified massage therapist in Mastichari, Kos, since 2011. Most of his clients are tourists from across Europe, so the site had to meet them in their own language. Delivered as a 7μερο package.",
-      el: "Ο Κωνσταντίνος Φεσσάρας είναι πιστοποιημένος θεραπευτής μασάζ στο Μαστιχάρι της Κω από το 2011. Οι περισσότεροι πελάτες του είναι τουρίστες από όλη την Ευρώπη, οπότε το site έπρεπε να τους συναντά στη γλώσσα τους. Παραδόθηκε ως πακέτο 7μερο.",
+      en: "Konstantinos Fessaras has been a certified massage therapist in Mastichari, Kos, since 2011. Most of his clients are tourists from across Europe, so the site had to meet them in their own language.",
+      el: "Ο Κωνσταντίνος Φεσσάρας είναι πιστοποιημένος θεραπευτής μασάζ στο Μαστιχάρι της Κω από το 2011. Οι περισσότεροι πελάτες του είναι τουρίστες από όλη την Ευρώπη, οπότε το site έπρεπε να τους συναντά στη γλώσσα τους.",
     } as BL,
     challenge: {
       en: "A tourist looking for a massage on Kos searches in German, Italian or Russian, often from a phone on the beach, and books with whoever answers first. The old WordPress site was Greek-first, its reviews were scattered, and years of inbound links pointed at URLs that were about to disappear. The business also works on request rather than on a price list, so nothing could quote a price.",

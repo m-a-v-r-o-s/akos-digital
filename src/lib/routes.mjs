@@ -1,13 +1,12 @@
 // Routing rules for server.mjs, in their own module so scripts/check-locale-routing.ts
 // can test them without starting the server.
 
-export const STATIC_DIRS = ['/7mero.ai', '/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest', '/divineforest'];
+export const STATIC_DIRS = ['/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest', '/divineforest'];
 // Client pitches, not public content.
 export const NOINDEX = ['/olympus', '/elaiotriveio', '/3d-eshop', '/pediada', '/2001', '/x-svolis.gr', '/aspire-transfer', '/ges-private-tours', '/divine-forest', '/divineforest'];
 export const under = (p, dir) => p === dir || p.startsWith(dir + '/');
 
-// Pitch mockups come down one calendar month after they first went up (7mero.ai is
-// the product page and never expires). From that day (Athens time) the whole folder
+// Pitch mockups come down one calendar month after they first went up. From that day (Athens time) the whole folder
 // answers 410 Gone with a short notice. To bring one back, move its date.
 export const EXPIRES = {
   '/olympus': '2026-11-02',
@@ -27,8 +26,6 @@ export const expired = (p, now = Date.now()) =>
 // Static folders are served by exact file path, so their directory indexes
 // have to be named.
 export const REWRITES = {
-  '/7mero.ai': '/7mero.ai/index.html',
-  '/7mero.ai/': '/7mero.ai/index.html',
   '/olympus': '/olympus/index.html',
   '/olympus/race': '/olympus/race.html',
   '/elaiotriveio': '/elaiotriveio/index.html',
@@ -52,13 +49,13 @@ export const rewriteFor = (p) => REWRITES[p] ?? (under(p, '/divineforest') && !/
 /** Permanent redirects carried over from next.config.mjs, so indexed and shared URLs keep their history. */
 export function redirectFor(path) {
   if (path === '/') return '/el';
-  // The offer moved from /7mero to /7mero.ai.
-  if (path === '/7mero' || path.startsWith('/7mero/')) return '/7mero.ai' + path.slice('/7mero'.length);
+  // The fixed-price 7mero offer was retired in 2027-01; its shared and indexed links land on the homepage.
+  if (under(path, '/7mero') || under(path, '/7mero.ai')) return '/el';
   // The four Divine Forest mockups gave way to the one preview at /divineforest.
   if (under(path, '/divine-forest')) return '/divineforest';
   // Pre-locale paths go to their Greek equivalent.
   if (['/work', '/about', '/request', '/espa', '/privacy', '/terms'].includes(path) || /^\/sectors\/[\w-]+$/.test(path)) return '/el' + path;
   // trailingSlash 'never': one URL per page.
-  if (path.length > 1 && path.endsWith('/') && !under(path, '/7mero.ai')) return path.slice(0, -1);
+  if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
   return null;
 }

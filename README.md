@@ -36,8 +36,8 @@ small mark, outline edges for the 3D hero).
 
 Everything is static except:
 
-- `POST /api/lead`: the quote wizard, the ΕΣΠΑ form and the 7μερο order form. No database: a submission is an
-  email to `LEAD_ALERT_EMAIL` through Resend. Honeypot, per-IP rate limit, CORS allowlist for 7μερο's own domain.
+- `POST /api/lead`: the quote wizard and the ΕΣΠΑ form. No database: a submission is an
+  email to `LEAD_ALERT_EMAIL` through Resend. Honeypot, per-IP rate limit.
 - `GET /api/health/mail`: ops probe for an uptime monitor, behind the `x-health-token` header.
 - `GET /healthz`: bare liveness for Railway's health check.
 - `POST /api/hit` and `/stats`: the first-party page counter (below).
@@ -53,8 +53,7 @@ and point `STATS_DIR` at it, or the counts reset on every deploy.
 
 ## Static folders under public/
 
-Served as-is, never edited by hand: `7mero.ai/` (built from `~/Downloads/7mero`, see the `akosds-7mero` skill)
-and the client pitches `olympus/`, `elaiotriveio/`, `3d-eshop/`, `pediada/` (noindex). They keep the older,
+Served as-is, never edited by hand: the client pitches `olympus/`, `elaiotriveio/`, `3d-eshop/`, `pediada/` (noindex). They keep the older,
 looser CSP they need for their inline scripts.
 
 ## Environment

@@ -30,7 +30,7 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-// The static builds copied into public/ (7μερο.ai and the pitch mockups) carry
+// The static builds copied into public/ (the pitch mockups) carry
 // inline scripts, the Olympus mockup loads Google Fonts and calls open-meteo,
 // and the 3d-eshop mockup instantiates WebAssembly. Same policy they had
 // under Next.

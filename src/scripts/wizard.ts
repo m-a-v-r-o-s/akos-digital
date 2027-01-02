@@ -1,7 +1,6 @@
 /**
  * The request-a-quote wizard: one <form>, one fieldset per step. Validation
- * mirrors /api/lead, the payload is the shape that route has always taken,
- * and the 7μερο nudge stops the wizard once when the budget is under €1,000.
+ * mirrors /api/lead, and the payload is the shape that route has always taken.
  */
 import { HONEYPOT_FIELD } from "../lib/leadGuard.ts";
 import { currentCampaign } from "../lib/campaign.ts";
@@ -18,10 +17,8 @@ if (form) {
   const skip = form.querySelector<HTMLButtonElement>("[data-skip]")!;
   const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
   const nextLabel = next.innerHTML;
-  const nudge = form.querySelector<HTMLElement>("[data-nudge]");
   const done = document.querySelector<HTMLElement>("[data-done]")!;
   let step = 0;
-  let nudgeState: "none" | "open" | "dismissed" = "none";
 
   const val = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null)?.value?.trim() ?? "";
   const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
@@ -58,22 +55,12 @@ if (form) {
     }
   };
 
-  // Single-choice steps glide forward once answered; the under-€1,000 budget stops once for the nudge.
+  // Single-choice steps glide forward once answered.
   form.addEventListener("change", (e) => {
     const input = e.target as HTMLInputElement;
     err.textContent = "";
     if (input.type !== "radio" || input.name === "contactMethod") return;
-    if (input.name === "budget" && input.value === "under_1k" && nudgeState === "none" && nudge) {
-      nudgeState = "open";
-      nudge.hidden = false;
-      return;
-    }
     setTimeout(() => show(step + 1), 280);
-  });
-  form.querySelector("[data-nudge-stay]")?.addEventListener("click", () => {
-    nudgeState = "dismissed";
-    nudge!.hidden = true;
-    show(step + 1);
   });
 
   back.addEventListener("click", () => show(Math.max(0, step - 1)));
@@ -112,9 +99,6 @@ if (form) {
           consent: checked("consent").length > 0,
           lang: form.dataset.lang,
           campaign: currentCampaign(),
-          // Only when the 7μερο card was shown and waved off, so the email says
-          // "this one saw the cheap route and still wanted a quote".
-          ...(nudgeState === "dismissed" && { extra: { sevenmero_offer: "declined" } }),
           [HONEYPOT_FIELD]: val(HONEYPOT_FIELD),
         }),
       });
