@@ -433,7 +433,8 @@ img.mk { filter: grayscale(1); }
 .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-top: 72px; font-size: 15px; }
 .foot-grid .k { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-night-muted); margin-bottom: 10px; }
 .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 40px; padding-block: 24px max(24px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--night-line); font-size: 14px; color: var(--on-night-muted); }
-.foot-legal a { color: var(--on-night-muted); text-underline-offset: 3px; }
+.foot-legal a { color: var(--on-night-muted); text-decoration: none; text-underline-offset: 3px; }
+@media (hover: hover) { .foot-legal a:hover { text-decoration: underline; } }
 .foot-legal nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 /* ── Inner pages ── */
