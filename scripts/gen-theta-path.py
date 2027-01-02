@@ -7,7 +7,9 @@ changing the geometry or the ring weight below:
 
     python3 scripts/gen-theta-path.py
 
-Writes src/lib/thetaPath.ts.
+Writes src/lib/thetaPath.ts and the favicons. The *_BOLD paths are the same mark
+at its original weight: use them whenever the mark is shown under about 200 px
+(post lockups, footers, icons), where the thin cut's lines fall to 1-3 px.
 """
 import math, pathlib
 from PIL import Image, ImageDraw
@@ -26,6 +28,7 @@ ROT   = -6.0
 # Ring weight. Scaling the inner contour outwards thins the ring; 1.0 and 14
 # are the original solid mark's weights.
 INNER_SCALE, WAVE_W = 1.075, 10
+BOLD = (1.0, 14)
 
 def _bez(p0, p1, p2, p3, n=40):
     for i in range(n + 1):
@@ -126,6 +129,18 @@ def _runs(k, cells):
         else: out.append((k, c, c + 1))
     return out
 
+def favicons(ring, wave):
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1.5 50 50"><rect x="-1" y="-1.5" width="50" height="50" rx="11" fill="#141210"/>'
+           f'<path d="{to_path(ring)}" fill="#f5f0e8"/><path d="{to_path(wave)}" fill="#e8a33c"/></svg>')
+    (ROOT / "public/favicon.svg").write_text(svg)
+    k = 20; im = Image.new("RGBA", (50*k, 50*k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, 50*k - 1, 50*k - 1), 11*k, fill="#141210")
+    for b, c in ((ring, "#f5f0e8"), (wave, "#e8a33c")):
+        for y, row in enumerate(b):
+            for x, lit in enumerate(row):
+                if lit: d.rectangle(((x+1)*k, (y+1.5)*k, (x+2)*k - 1, (y+2.5)*k - 1), fill=c)
+    im.save(ROOT / "public/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
 if __name__ == "__main__":
     out = ROOT / "src/lib/thetaPath.ts"
     out.write_text(
@@ -135,4 +150,11 @@ if __name__ == "__main__":
         f'export const THETA_RING_EDGES =\n  "{to_edges(bits("ring"))}";\n'
         f'export const THETA_WAVE_EDGES =\n  "{to_edges(bits("wave"))}";\n'
         f"export const THETA_GRID = {GRID};\n")
+    INNER_SCALE, WAVE_W = BOLD
+    ring, wave = bits("ring"), bits("wave")
+    with out.open("a") as f:
+        f.write("/** The same mark at its original, heavier weight, for anything shown under about 200 px. */\n"
+                f'export const THETA_RING_BOLD =\n  "{to_path(ring)}";\n'
+                f'export const THETA_WAVE_BOLD =\n  "{to_path(wave)}";\n')
+    favicons(ring, wave)
     print("wrote", out.relative_to(ROOT))
