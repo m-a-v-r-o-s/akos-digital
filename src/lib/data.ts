@@ -139,6 +139,20 @@ export const projects: Project[] = [
     links: [{ label: L.live, href: "https://www.olympus-marathon.com/" }, { label: L.caseStudy, href: "/work/olympus-marathon" }],
   },
   {
+    title: "Divine Forest",
+    kind: { en: "Villa site with direct booking", el: "Site για βίλες με απευθείας κράτηση" },
+    description: {
+      en: "New site for Divine Forest, four private villas in the forest at Litochoro, under Mount Olympus. Guests see free dates and the full price and book on the site itself, in ten languages, with calendars synced to Booking.com. Each villa has its own colour and the drawing of the tree it is named after.",
+      el: "Νέα ιστοσελίδα για το Divine Forest, τέσσερις ιδιωτικές βίλες μέσα στο δάσος στο Λιτόχωρο, κάτω από τον Όλυμπο. Ο επισκέπτης βλέπει ελεύθερες ημερομηνίες και τελική τιμή και κλείνει μέσα στο site, σε δέκα γλώσσες, με ημερολόγια συγχρονισμένα με το Booking.com. Κάθε βίλα έχει δικό της χρώμα και το σχέδιο του δέντρου που της δίνει το όνομα.",
+    },
+    tags: ["Astro", "Supabase Postgres", "Piraeus e-POS", "myDATA", "10 languages"],
+    shot: "divine-forest",
+    sector: "hotels",
+    status: { en: "In development", el: "Σε εξέλιξη" },
+    caseStudy: "/work/divine-forest",
+    links: [{ label: L.caseStudy, href: "/work/divine-forest" }],
+  },
+  {
     title: "Blessed Coffee",
     kind: { en: "Two coffee shops, site and automation", el: "Δύο καφέ, site και αυτοματισμοί" },
     description: {
@@ -1274,6 +1288,62 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Astro", "Supabase Postgres", "Piraeus e-POS", "myDATA", "Bilingual"],
     image: "olympus-app",
     clip: { src: "/work/olympus-hero-{lang}", width: 1600, height: 1000, once: true, mobile: { src: "/work/olympus-hero-mobile-{lang}", width: 780, height: 1688 } },
+  },
+  {
+    slug: "divine-forest",
+    client: "Divine Forest",
+    projectTitle: "Divine Forest",
+    seoTitle: {
+      en: "Divine Forest, Villa Booking Website",
+      el: "Divine Forest, Ιστοσελίδα Κρατήσεων για Βίλες",
+    } as BL,
+    title: {
+      en: "Four villas, booked direct",
+      el: "Τέσσερις βίλες, κράτηση χωρίς μεσάζοντα",
+    } as BL,
+    sector: "hotels",
+    service: "booking-systems",
+    status: { en: "In development", el: "Σε εξέλιξη" } as BL,
+    summary: {
+      en: "Divine Forest is four private villas in the forest at Litochoro, under Mount Olympus. They won three golds and a bronze at the Tourism Awards 2025 and score 9.9 on Booking.com. I am building their new site, with its own booking system, due in February 2027.",
+      el: "Το Divine Forest είναι τέσσερις ιδιωτικές βίλες μέσα στο δάσος στο Λιτόχωρο, κάτω από τον Όλυμπο. Έχουν τρία χρυσά και ένα χάλκινο στα Tourism Awards 2025 και βαθμολογία 9,9 στο Booking.com. Χτίζω τη νέα τους ιστοσελίδα, με δικό της σύστημα κρατήσεων, για τον Φεβρουάριο του 2027.",
+    } as BL,
+    challenge: {
+      en: "The old site is only in Greek, shows no prices or free dates, and sends every booking to Booking.com, which takes a commission on each stay.",
+      el: "Η παλιά ιστοσελίδα είναι μόνο στα ελληνικά, δεν δείχνει τιμές ή ελεύθερες ημερομηνίες και στέλνει κάθε κράτηση στο Booking.com, που κρατά προμήθεια από κάθε διαμονή.",
+    } as BL,
+    approach: {
+      en: [
+        "Each villa is named after a tree, so each one gets its own colour and a drawing of that tree, from the opening panels to its own page.",
+        "The guest sees free dates and the full price, and books on the site itself. The server sets the price.",
+        "The database refuses a double booking, and calendars sync with Booking.com, which stays as a second channel.",
+        "Card payment through Piraeus Bank, with the myDATA receipt issued automatically.",
+        "Ten languages, with Hebrew laid out right to left.",
+        "An admin where the owner changes texts, prices, seasons and bookings.",
+      ],
+      el: [
+        "Κάθε βίλα έχει το όνομα ενός δέντρου, οπότε παίρνει δικό της χρώμα και το σχέδιο του δέντρου της, από τις πρώτες εικόνες ως τη δική της σελίδα.",
+        "Ο επισκέπτης βλέπει ελεύθερες ημερομηνίες και τελική τιμή και κλείνει μέσα στο site. Την τιμή την ορίζει ο server.",
+        "Η βάση δεν δέχεται διπλή κράτηση, και τα ημερολόγια συγχρονίζονται με το Booking.com, που μένει ως δεύτερο κανάλι.",
+        "Πληρωμή με κάρτα μέσω Τράπεζας Πειραιώς, με αυτόματη έκδοση παραστατικού στο myDATA.",
+        "Δέκα γλώσσες, με τα εβραϊκά στημένα από δεξιά προς τα αριστερά.",
+        "Διαχείριση όπου ο ιδιοκτήτης αλλάζει κείμενα, τιμές, περιόδους και κρατήσεις.",
+      ],
+    } as BLA,
+    outcome: {
+      en: [
+        "In development: the design, the booking system and the admin are built, and the client is reviewing a private preview.",
+        "Ahead: new photography and a 3D tour of a villa.",
+        "Launch planned for February 2027.",
+      ],
+      el: [
+        "Σε εξέλιξη: ο σχεδιασμός, το σύστημα κρατήσεων και η διαχείριση έχουν χτιστεί, και ο πελάτης βλέπει μια ιδιωτική προεπισκόπηση.",
+        "Μπροστά: νέα φωτογράφιση και τρισδιάστατη περιήγηση σε βίλα.",
+        "Προγραμματισμένη έναρξη τον Φεβρουάριο του 2027.",
+      ],
+    } as BLA,
+    stack: ["Astro", "Supabase Postgres", "Piraeus e-POS", "myDATA", "10 languages"],
+    image: "divine-forest",
   },
   {
     slug: "blessed-coffee",
